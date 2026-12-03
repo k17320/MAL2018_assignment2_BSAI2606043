@@ -1,0 +1,112 @@
+# Trail App - ProfileService
+
+ProfileService of the Trail App (COMP2001 Information Management & Retrieval, Assessment 2).
+It manages member profiles: create, view, update and delete, with an administrator role,
+preferred activities, saved trails and a change log. Logins are checked by the university
+Authenticator API, so **internet access is needed**.
+
+- **Website:** http://localhost:5000/
+- **Swagger (API documentation and testing):** http://localhost:5000/apidocs/
+- **Docker image:** `k17320/profileservice:latest`
+- **Stack:** Python 3.11, Flask, pyodbc, SQL Server 2022, Docker
+
+## Test accounts 
+
+| Email                 | Password         | Role in the Trail App |
+|---                    |---               |---                    |
+| grace@plymouth.ac.uk  | ISAD123!         | Administrator         |
+| tim@plymouth.ac.uk    | COMP2001!        | General User          |
+| ada@plymouth.ac.uk    | insecurePassword | General User          |
+
+In Swagger click **Authorize** and enter the email and password. The website has a login page.
+A General User can only view, change or delete their own profile. An Administrator can do it for
+every profile, list all profiles and read the change log.
+
+## Option A - run the published image (recommended)
+
+Needs Docker Desktop (about 2 GB of free memory). Download `docker-compose.yml` from this
+repository into an empty folder, then run:
+
+```
+docker compose up
+```
+
+The first start downloads the images and takes a few minutes. Wait for the lines
+`Database TrailAppDB4 is ready.` and `Running on http://0.0.0.0:5000`, then open the website or Swagger.
+The database is created from the SQL scripts automatically (sample data: Grace, Tim and Ada).
+
+Stop and delete everything (the database data is deleted too, so the next start is clean):
+
+```
+docker compose down
+```
+
+## Option B - build the image from the source code
+
+```
+git clone https://github.com/k17320/MAL2018_assignment2_BSAI2606043.git
+cd MAL2018_assignment2_BSAI2606043
+docker compose -f docker-compose.yml -f docker-compose.build.yml up --build
+```
+**RUN THE CODE LINE BY LINE**
+
+## Option C - run without Docker
+
+1. In SSMS, run the three scripts in `sql/` in this order: `CW2_01_create_tables.sql`,
+   `CW2_02_view_and_procedures.sql`, `CW2_03_sample_data.sql`. Before that, create an empty database named
+   `TrailAppDB4` (the scripts start with `USE [TrailAppDB4]`). All objects are created in the schema `CW2`.
+2. `pip install -r requirements.txt` (needs the Microsoft ODBC Driver 17 or 18 for SQL Server).
+3. `python app3.py`. By default it connects to `localhost` with Windows authentication.
+   Other settings can be given with the environment variables below.
+
+## Look at the database in SSMS (Docker option)
+
+Connect with: **Server** `localhost,14330`, **Authentication** SQL Server Authentication,
+**Login** `sa`, **Password** `Demo_123`. In *Options > Connection Properties* tick
+*Trust server certificate*. The database is `TrailAppDB4`, schema `CW2`. The port is open on
+your own computer only. The password is a demo password for local testing; the database holds sample data only.
+
+## Settings (environment variables)
+
+| Variable | Default | Meaning |
+|---|---|---|
+| DB_SERVER | localhost | SQL Server address (`db` inside Docker) |
+| DB_NAME | TrailAppDB4 | Database name |
+| DB_DRIVER | ODBC Driver 17 for SQL Server | ODBC driver name |
+| DB_USER / DB_PASSWORD | not set | SQL login. If DB_USER is not set, Windows authentication is used |
+| AUTH_URL | the university Authenticator API | Address used to check logins |
+
+## API endpoints
+
+| Method and URL | Who | Purpose |
+|---|---|---|
+| POST /profiles | any valid login without a profile | Create a profile with only a username |
+| GET /profiles | administrator | List all profiles |
+| GET /profiles/{id} | owner or administrator | View a profile with saved trails and preferred activities |
+| PUT /profiles/{id} | owner or administrator | Update profile details (email and role: administrator only) |
+| DELETE /profiles/{id} | owner or administrator | Delete a profile and its data |
+| PUT /profiles/{id}/activities | owner or administrator | Replace the preferred activities |
+| GET /activities | any member | List the activity types |
+| GET /profiles/{id}/log | administrator | Change log of a profile |
+| GET /me | any valid login | Who am I (used by the website login) |
+
+All data is sent and received as JSON. Logins use HTTP Basic Auth (email and password).
+
+## Project layout
+
+```
+app3.py                  starts Flask, Swagger and the website
+database.py             database connection (settings from environment variables)
+model.py                helpers: field checks, rows to JSON
+init_db.py              creates the database from sql/ when the container starts
+routes/profile_routes.py  all endpoints
+frontend/               website (HTML, CSS, JavaScript)
+sql/                    the three SQL scripts
+Dockerfile, docker-compose.yml, docker-compose.build.yml
+```
+
+## Troubleshooting
+
+- **Port 5000 already in use:** stop any other `python app.py` or container using it.
+- **Website or API not ready:** the SQL Server container needs about a minute to start; watch the log.
+- **Every login fails:** check the internet connection (the university Authenticator API is used).
