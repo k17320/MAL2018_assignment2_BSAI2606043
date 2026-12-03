@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="stylesheet" href="style.css">
+        <script src="script.js" defer></script>
+        <title>Trail App - Profile</title>
+    </head>
+
+<body data-page="profile">
+<nav id="nav" class="topbar"></nav>
+<main>
+  <div class="profile-head"><div class="avatar big" id="avatar">?</div><div><h1 id="headName">Profile</h1><span id="headRole" class="badge"></span></div></div>
+  <div class="panel">
+    <h2>My details</h2>
+    <form id="profileForm">
+      <div class="form-grid">
+        <div class="field"><label>ID</label><input id="userId" disabled></div>
+        <div class="field"><label for="username">Username</label><input id="username" maxlength="50"></div>
+        <div class="field"><label for="firstName">First name</label><input id="firstName" maxlength="50"></div>
+        <div class="field"><label for="lastName">Last name</label><input id="lastName" maxlength="50"></div>
+        <div class="field"><label for="dateOfBirth">Date of birth</label><input id="dateOfBirth" type="date"></div>
+        <div class="field"><label>Location</label><input id="location" disabled></div>
+        <div class="field admin"><label for="email">Email</label><input id="email" type="email"></div>
+        <div class="field admin"><label for="roleId">Role</label><select id="roleId"><option value="1">Administrator</option><option value="2">General User</option></select></div>
+        <div class="field wide"><label for="bio">Bio</label><textarea id="bio" rows="3" maxlength="500"></textarea></div>
+      </div>
+      <div class="buttons">
+        <button class="btn btn-primary" type="submit">Save changes</button>
+        <button class="btn btn-danger" type="button" id="deleteBtn">Delete profile</button>
+      </div>
+    </form>
+  </div>
+  <div class="two">
+    <div class="panel"><h2>Saved trails</h2><ul class="chips" id="trails"></ul></div>
+    <div class="panel"><h2>Preferred activities</h2>
+      <div class="checks" id="activityBox"></div>
+      <div class="buttons"><button class="btn btn-primary" type="button" id="saveActivities">Save activities</button></div>
+  </div>
+  <div id="logBox" class="panel admin">
+    <h2>Change log (administrator)</h2>
+    <table><thead><tr><th>When</th><th>Action</th><th>By (UserID)</th><th>Username</th></tr></thead><tbody id="logBody"></tbody></table>
+  </div>
+</main>
+<footer>&copy; 2026 Trail App &middot; ProfileService &middot; COMP2018 Information Management &amp; Retrieval</footer>
+</body></html>
