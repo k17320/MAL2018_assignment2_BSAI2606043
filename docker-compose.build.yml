@@ -1,0 +1,6 @@
+# Use this together with docker-compose.yml to build the image from the source code
+# instead of pulling it from Docker Hub:
+#   docker compose -f docker-compose.yml -f docker-compose.build.yml up --build
+services:
+  api:
+    build: .
