@@ -1,0 +1,35 @@
+# Starts the whole ProfileService with one command:  docker compose up
+#
+#   db  = a SQL Server container (empty at first)
+#   api = the ProfileService image; when it starts it builds the database
+#         from the scripts in sql/ and then runs the API
+#
+# The password below is a DEMO password for local testing only.
+# The database holds sample data only and is not reachable from outside Docker.
+
+name: TrailApp
+
+services:
+  db:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    environment:
+      ACCEPT_EULA: "Y"
+      MSSQL_SA_PASSWORD: "Demo_123"
+    # Optional: uncomment to look at the container's database from SSMS
+    # (server name: localhost,14330  login: sa)
+    # ports:
+    #   - "14330:1433"
+
+  api:
+    image: k17320/profileservice:latest
+    build: .
+    depends_on:
+      - db
+    environment:
+      DB_SERVER: db
+      DB_NAME: TrailAppDB4
+      DB_USER: sa
+      DB_PASSWORD: "Demo_123"
+      DB_DRIVER: "ODBC Driver 18 for SQL Server"
+    ports:
+      - "5000:5000"
