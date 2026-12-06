@@ -41,7 +41,7 @@ Stop and delete everything (the database data is deleted too, so the next start 
 docker compose down
 ```
 
-## Option B - build the image from the source code
+## Option B - build the image from the source code [ Recommended ]
 
 ```
 git clone https://github.com/k17320/MAL2018_assignment2_BSAI2606043.git
