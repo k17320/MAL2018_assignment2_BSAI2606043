@@ -68,27 +68,27 @@ your own computer only. The password is a demo password for local testing; the d
 
 ## Settings (environment variables)
 
-| Variable | Default | Meaning |
-|---|---|---|
-| DB_SERVER | localhost | SQL Server address (`db` inside Docker) |
-| DB_NAME | TrailAppDB4 | Database name |
-| DB_DRIVER | ODBC Driver 17 for SQL Server | ODBC driver name |
-| DB_USER / DB_PASSWORD | not set | SQL login. If DB_USER is not set, Windows authentication is used |
-| AUTH_URL | the university Authenticator API | Address used to check logins |
+| Variable              | Default                       | Meaning                                                          |
+|---                    |---                            |---                                                               |
+| DB_SERVER             | localhost                     | SQL Server address (`db` inside Docker)                          |
+| DB_NAME               | TrailAppDB4                   | Database name                                                    |
+| DB_DRIVER             | ODBC Driver 17 for SQL Server | ODBC driver name                                                  |
+| DB_USER / DB_PASSWORD | not set                       | SQL login. If DB_USER is not set, Windows authentication is used |
+| AUTH_URL | the university Authenticator API           | Address used to check logins                                     |
 
 ## API endpoints
 
-| Method and URL | Who | Purpose |
-|---|---|---|
-| POST /profiles | any valid login without a profile | Create a profile with only a username |
-| GET /profiles | administrator | List all profiles |
-| GET /profiles/{id} | owner or administrator | View a profile with saved trails and preferred activities |
-| PUT /profiles/{id} | owner or administrator | Update profile details (email and role: administrator only) |
-| DELETE /profiles/{id} | owner or administrator | Delete a profile and its data |
-| PUT /profiles/{id}/activities | owner or administrator | Replace the preferred activities |
-| GET /activities | any member | List the activity types |
-| GET /profiles/{id}/log | administrator | Change log of a profile |
-| GET /me | any valid login | Who am I (used by the website login) |
+| Method and URL            | Who                               | Purpose                                                      |
+|---                        |---                                |---                                                           |
+| POST /profiles            | any valid login without a profile | Create a profile with only a username                        |
+| GET /profiles             | administrator                     | List all profiles                                            |
+| GET /profiles/{id}        | owner or administrator            | View a profile with saved trails and preferred activities    |
+| PUT /profiles/{id}        | owner or administrator            | Update profile details (email and role: administrator only)  |
+| DELETE /profiles/{id}     | owner or administrator            | Delete a profile and its data                                |
+| PUT /profiles/{id}/activities | owner or administrator        | Replace the preferred activities                             |
+| GET /activities           | any member                        | List the activity types                                      |
+| GET /profiles/{id}/log    | administrator                     | Change log of a profile                                      |
+| GET /me                   | any valid login                   | Who am I (used by the website login)                         |
 
 All data is sent and received as JSON. Logins use HTTP Basic Auth (email and password).
 
